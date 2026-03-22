@@ -1,0 +1,89 @@
+//Ryan Welime
+//BCS-03-0024/2026
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person{
+	protected:
+	string name;
+	public:
+	void setName(string n){
+		name = n;
+
+	}
+
+	string getName(){
+		return name;
+
+	}
+};
+
+class LibraryMember : Person{
+	private:
+	int memberID;
+	int booksBorrowed;
+
+	public:
+	LibraryMember(string n, int mem, int b){
+		setName(name);
+		memberID = mem;
+		booksBorrowed = b;
+
+	}
+
+
+// Returns the member ID of the LibraryMember object.
+ 
+	int getMemberID(){
+		return memberID;
+
+	}
+	int getBooksBorrowed(){
+		return booksBorrowed;
+	}
+
+};
+
+class PremiumMember:LibraryMember{
+
+	private:
+	int memberFee;
+
+	public:
+	PremiumMember(string n, int mem, int b, int mfee): LibraryMember(n, mem, b), memberFee(mfee){}//constructor inherited from librarymember
+
+	int getMemberFee (){
+		return memberFee;
+	}
+
+
+};
+
+
+/*
+ 
+ This program demonstrates the use of the Person, LibraryMember and PremiumMember classes.
+ It creates a Person object and sets its name to "Max".
+ It then creates a LibraryMember object and sets its name to "Max", member ID to 3400 and books borrowed to 9.
+ It then creates a PremiumMember object and sets its name to "Max", member ID to 3400, books borrowed to 9 and membership fee to 6700.
+ It then prints out the name, member ID, books borrowed and membership fee of the LibraryMember and PremiumMember objects.
+ */
+
+int main()
+{
+	Person Per1;
+	Per1.setName("Max");
+	cout<<"Name : "<<Per1.getName()<<endl;
+
+	LibraryMember Lib1("Max", 3400, 9);
+	Lib1.getMemberID();
+	cout<<"Member ID: "<<Lib1.getMemberID()<<endl;
+	Lib1.getBooksBorrowed();
+	cout<<"Books borrowed is "<<Lib1.getBooksBorrowed()<<endl;
+
+	PremiumMember Pre1("Max", 3400, 9, 6700);
+	Pre1.getMemberFee();
+	cout<<"Membership fee is "<<Pre1.getMemberFee()<<endl;
+	return 0;
+}
